@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字皮影戏</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+                "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/+esm"
+            }
+        }
+    </script>
+</head>
+<body>
+
+<div id="overlay">
+    <h1 style="letter-spacing: 2px;">皮影戏 · 武松打虎</h1>
+    <p>请确保摄像头已连接，光线充足</p>
+    <button id="start-btn">进入戏台</button>
+</div>
+
+<button id="music-btn" style="position: absolute; top: 20px; right: 20px; z-index: 100;">播放音乐</button>
+
+<div id="scene-container"></div>
+
+<div id="monitor-container">
+    <video id="webcam-video" autoplay playsinline></video>
+</div>
+
+<div id="status-panel">
+    <div class="gesture-label">位置</div>
+    <span id="current-gesture">初始化中...</span>
+    
+    <div class="gesture-label" style="margin-top: 10px;">动作</div>
+    <span id="current-action" style="font-size: 1.2rem;">---</span>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

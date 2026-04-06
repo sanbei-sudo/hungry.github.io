@@ -1,0 +1,336 @@
+:root {
+    --ink-black: #2c2c2c;
+    --ink-gray: #6b6b6b;
+    --ink-white: #f5f5f5;
+    --shadow-red: #8b0000;
+    --shadow-gold: #b8860b;
+    --shadow-brown: #8b4513;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+XiaoWei&display=swap');
+
+body, html {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; 
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.85)), url('background.jpg');
+    background-size: cover;
+    background-position: center;
+    font-family: "Ma Shan Zheng", "ZCOOL XiaoWei", "Noto Serif SC", "STKaiti", "楷体", serif;
+}
+
+#scene-container { 
+    width: 100%; 
+    height: 100%; 
+    position: absolute; 
+    background: rgba(0,0,0,0.3);
+}
+
+#overlay {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: linear-gradient(135deg, rgba(20,15,10,0.95) 0%, rgba(40,30,20,0.9) 50%, rgba(20,15,10,0.95) 100%);
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center;
+    z-index: 100; 
+    color: var(--ink-white); 
+    text-align: center;
+    transition: opacity 0.5s ease;
+}
+
+#overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('background.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.15;
+    z-index: -1;
+    filter: sepia(0.3) brightness(0.7);
+}
+
+#overlay::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    border: 2px solid rgba(184, 134, 11, 0.3);
+    border-radius: 50%;
+    opacity: 0.4;
+    pointer-events: none;
+    animation: pulse-glow 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1); 
+        opacity: 0.3;
+        box-shadow: 0 0 60px rgba(184, 134, 11, 0.2);
+    }
+    50% { 
+        transform: translate(-50%, -50%) scale(1.1); 
+        opacity: 0.5;
+        box-shadow: 0 0 100px rgba(184, 134, 11, 0.4);
+    }
+}
+
+#overlay h1 {
+    font-size: 3.5rem;
+    letter-spacing: 8px;
+    margin-bottom: 1.5rem;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.9), 0 0 40px rgba(184, 134, 11, 0.4);
+    color: #ffd700;
+    font-family: "Ma Shan Zheng", "ZCOOL XiaoWei", cursive;
+    position: relative;
+    z-index: 1;
+}
+
+#overlay h1::before,
+#overlay h1::after {
+    content: '◆';
+    margin: 0 20px;
+    color: rgba(184, 134, 11, 0.6);
+    font-size: 1.5rem;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+#overlay p {
+    font-size: 1.3rem;
+    margin-bottom: 2.5rem;
+    color: #e8d5b5;
+    letter-spacing: 3px;
+    font-family: "Noto Serif SC", serif;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
+
+#start-btn {
+    padding: 20px 55px; 
+    font-size: 1.4rem; 
+    cursor: pointer;
+    background: linear-gradient(135deg, rgba(139, 69, 19, 0.9), rgba(139, 0, 0, 0.9));
+    border: 2px solid var(--shadow-gold);
+    color: var(--ink-white); 
+    font-weight: bold; 
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(184, 134, 11, 0.4), inset 0 0 20px rgba(255, 215, 0, 0.1);
+    font-family: "Ma Shan Zheng", "ZCOOL XiaoWei", serif;
+    letter-spacing: 4px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+#start-btn::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+    transform: rotate(45deg);
+    animation: btn-shine 3s ease-in-out infinite;
+}
+
+@keyframes btn-shine {
+    0% { transform: translateX(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) rotate(45deg); }
+}
+
+#start-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 50px rgba(184, 134, 11, 0.6), inset 0 0 30px rgba(255, 215, 0, 0.2);
+    background: linear-gradient(135deg, rgba(139, 0, 0, 0.95), rgba(139, 69, 19, 0.95));
+    border-color: #ffd700;
+}
+
+#monitor-container {
+    position: absolute; 
+    bottom: 20px; 
+    right: 20px;
+    width: 240px; 
+    height: 180px;
+    border: 3px solid rgba(184, 134, 11, 0.8);
+    background: linear-gradient(135deg, rgba(20, 15, 10, 0.9), rgba(0, 0, 0, 0.8)); 
+    border-radius: 10px;
+    overflow: hidden; 
+    transform: scaleX(-1);
+    box-shadow: 0 0 30px rgba(184, 134, 11, 0.3);
+}
+
+#webcam-video { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+}
+
+#landmarks-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+#status-panel {
+    position: absolute; 
+    bottom: 20px; 
+    left: 20px;
+    color: var(--ink-white); 
+    text-shadow: 2px 2px 4px #000;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(20, 15, 10, 0.8), rgba(40, 30, 20, 0.7));
+    padding: 18px 22px;
+    border-radius: 10px;
+    border-left: 4px solid var(--shadow-gold);
+    box-shadow: 0 0 25px rgba(184, 134, 11, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.gesture-label {
+    font-size: 1.1rem; 
+    margin-bottom: 8px; 
+    font-weight: bold;
+    color: #ffd700;
+    font-family: "Noto Serif SC", serif;
+    letter-spacing: 2px;
+}
+
+#current-gesture {
+    font-size: 2rem; 
+    color: #ffd700; 
+    display: block; 
+    font-weight: bold;
+    font-family: "Ma Shan Zheng", "ZCOOL XiaoWei", cursive;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+#current-action {
+    font-size: 1.5rem; 
+    color: #e8d5b5; 
+    display: block;
+    font-family: "Ma Shan Zheng", "ZCOOL XiaoWei", serif;
+}
+
+#music-btn {
+    position: absolute;
+    top: 25px;       
+    right: 25px;
+    z-index: 100;
+    
+    padding: 14px 28px;       
+    font-size: 18px;          
+    font-weight: bold;        
+    letter-spacing: 3px;      
+    
+    background: linear-gradient(135deg, rgba(44, 44, 44, 0.9), rgba(60, 50, 40, 0.9)); 
+    color: #ffd700; 
+    border: 2px solid rgba(184, 134, 11, 0.8); 
+    border-radius: 8px;
+    
+    font-family: "Ma Shan Zheng", "ZCOOL XiaoWei", serif;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8); 
+    
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(184, 134, 11, 0.3);
+}
+
+#music-btn:hover {
+    background: linear-gradient(135deg, rgba(139, 0, 0, 0.9), rgba(139, 69, 19, 0.9));
+    transform: scale(1.05);    
+    border-color: #ffd700;     
+    box-shadow: 0 5px 25px rgba(184, 134, 11, 0.5);
+}
+
+/* 水墨风格的装饰元素 */
+.decorative-element {
+    position: absolute;
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.decorative-element.tiger {
+    top: 50px;
+    left: 50px;
+    width: 150px;
+    height: 100px;
+    background-image: url('images/tiger_silhouette.jpg');
+}
+
+.decorative-element.warrior {
+    top: 50px;
+    right: 50px;
+    width: 150px;
+    height: 100px;
+    background-image: url('images/warrior_silhouette.jpg');
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    #overlay h1 {
+        font-size: 2rem;
+        letter-spacing: 4px;
+    }
+    
+    #overlay h1::before,
+    #overlay h1::after {
+        display: none;
+    }
+    
+    #monitor-container {
+        width: 180px;
+        height: 135px;
+    }
+    
+    #status-panel {
+        padding: 12px 15px;
+    }
+    
+    #current-gesture {
+        font-size: 1.5rem;
+    }
+    
+    #current-action {
+        font-size: 1.2rem;
+    }
+    
+    #overlay::after {
+        width: 300px;
+        height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    #overlay h1 {
+        font-size: 1.6rem;
+    }
+    
+    #overlay p {
+        font-size: 1rem;
+    }
+    
+    #start-btn {
+        padding: 15px 40px;
+        font-size: 1.2rem;
+    }
+}
+
